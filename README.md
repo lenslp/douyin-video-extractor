@@ -15,32 +15,49 @@
 
 ## ⚡ 快速开始
 
-### 系统依赖
+### 一键安装（Agent 用户推荐）
+
+直接告诉你的 AI 编程工具：
+
+> 帮我安装这个 skill：https://github.com/lenslp/douyin-video-extractor
+
+Agent 会自动执行 `git clone` 并配置好，安装后直接说「解析这个抖音链接」就能用。
+
+各 Agent 具体操作：
+
+| Agent | 安装指令 |
+|-------|----------|
+| **OpenClaw** | 「帮我安装 skills https://github.com/lenslp/douyin-video-extractor」 |
+| **Codex** | 「clone 这个仓库到 .agents/skills/douyin-video-extractor」 |
+| **Claude Code** | 「clone https://github.com/lenslp/douyin-video-extractor 到项目里」 |
+
+### 手动安装
 
 ```bash
-# macOS
-brew install ffmpeg
+# 克隆仓库
+git clone https://github.com/lenslp/douyin-video-extractor.git
+cd douyin-video-extractor
 
-# Ubuntu/Debian
-sudo apt-get install ffmpeg
-```
-
-### Python 依赖
-
-```bash
+# 安装 Python 依赖
 pip install -r requirements.txt
+
+# 安装系统依赖（如未安装）
+brew install ffmpeg  # macOS
+# 或 sudo apt-get install ffmpeg  # Ubuntu
 ```
 
 ### 环境变量配置
 
+语音识别（extract 命令）需要配置转写 API。`info` 和 `download` 命令无需配置。
+
 ```bash
 # 方案1：硅基流动（推荐，免费额度够用）
 export DOUYIN_TRANSCRIBE_PROVIDER="siliconflow"
-export DOUYIN_API_KEY="your-api-key"
+export DOUYIN_API_KEY="你的key"
 
 # 方案2：OpenAI 兼容接口
 export DOUYIN_TRANSCRIBE_PROVIDER="openai-compatible"
-export DOUYIN_API_KEY="your-api-key"
+export DOUYIN_API_KEY="你的key"
 export DOUYIN_API_BASE_URL="https://api.openai.com/v1/audio/transcriptions"
 export DOUYIN_TRANSCRIBE_MODEL="whisper-1"
 
@@ -136,7 +153,7 @@ OpenClaw 会自动识别意图，调用 `scripts/douyin_extractor.py` 执行提�
 
 ```bash
 export DOUYIN_TRANSCRIBE_PROVIDER="siliconflow"
-export DOUYIN_API_KEY="your-api-key"
+export DOUYIN_API_KEY="你的key"
 ```
 
 ### Codex
