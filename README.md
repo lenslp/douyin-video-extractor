@@ -101,6 +101,121 @@ python scripts/douyin_extractor.py extract "https://v.douyin.com/xxx" -o ./outpu
 封面图片、音频链接...
 ```
 
+---
+
+## 🤖 Agent 集成指南
+
+本工具设计为 **agent-ready**，任何能执行 shell 命令的 AI 编程工具都可以直接调用。
+
+### OpenClaw
+
+OpenClaw 原生支持本工具，作为 Skill 使用。
+
+**安装方式：**
+
+```bash
+# 方式1：克隆到 skills 目录
+cd ~/.openclaw/workspace/skills
+git clone https://github.com/lenslp/douyin-video-extractor.git
+
+# 方式2：创建 symlink
+ln -sf /path/to/douyin-video-extractor ~/.openclaw/workspace/skills/douyin-video-extractor
+```
+
+**使用方式：**
+
+安装后，直接对 OpenClaw 说：
+
+> "帮我解析这个抖音链接：https://v.douyin.com/xxx"
+
+OpenClaw 会自动识别意图，调用 `scripts/douyin_extractor.py` 执行提取，并生成分析文档。
+
+**环境变量配置：**
+
+在 OpenClaw 的 shell 环境中设置（`~/.zshrc` 或 `~/.bashrc`）：
+
+```bash
+export DOUYIN_TRANSCRIBE_PROVIDER="siliconflow"
+export DOUYIN_API_KEY="your-api-key"
+```
+
+### Codex
+
+Codex 支持 Skills 和直接 CLI 调用两种方式。
+
+**方式1：Skills（推荐）**
+
+将本仓库放到项目的 `.agents/skills/` 目录：
+
+```bash
+cd your-project
+mkdir -p .agents/skills
+git clone https://github.com/lenslp/douyin-video-extractor.git .agents/skills/douyin-video-extractor
+```
+
+Codex 会自动识别 `.agents/skills/` 下的 Skill，根据用户意图调用对应工具。
+
+**方式2：直接 CLI 调用**
+
+在项目中克隆本仓库后，直接告诉 Codex：
+
+> "用 douyin-video-extractor 脚本解析这个抖音链接：https://v.douyin.com/xxx"
+
+Codex 会自动执行：
+```bash
+python .agents/skills/douyin-video-extractor/scripts/douyin_extractor.py extract "https://v.douyin.com/xxx"
+```
+
+**Codex Automations 定时任务：**
+
+可以设置 Codex 定时自动处理抖音链接：
+
+```
+每天早上 9 点，自动解析以下抖音链接并生成分析文档：
+https://v.douyin.com/xxx
+```
+
+### Claude Code
+
+```bash
+# 克隆到项目中
+git clone https://github.com/lenslp/douyin-video-extractor.git
+
+# 直接告诉 Claude Code
+> 用 douyin-video-extractor 脚本提取这个视频的文案：https://v.douyin.com/xxx
+```
+
+Claude Code 会自动找到脚本并执行。
+
+### Cursor
+
+在 Cursor 的终端中直接调用，或在 `.cursorrules` 中添加工具说明：
+
+```markdown
+## 可用工具
+
+- douyin-video-extractor：抖音视频内容提取
+  - 命令：`python scripts/douyin_extractor.py extract <链接>`
+  - 用途：无水印下载、语音识别、金句提取
+```
+
+### 通用方式
+
+任何支持 shell 命令的 agent 都可以调用。核心命令：
+
+```bash
+# 基础调用
+python scripts/douyin_extractor.py extract "https://v.douyin.com/xxx"
+
+# 指定输出目录
+python scripts/douyin_extractor.py extract "https://v.douyin.com/xxx" -o ./output
+
+# 仅获取信息（不需要 API Key）
+python scripts/douyin_extractor.py info "https://v.douyin.com/xxx"
+```
+
+---
+
 ## 🔧 技术实现
 
 - **视频解析**：直接调用抖音公开 API，无需第三方服务
